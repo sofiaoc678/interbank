@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interbank filtración de datos: qué pasó y cómo protegerte</title>
+<meta name="description" content="Interbank filtración de datos: qué ocurrió en octubre de 2024, qué se sabe, qué no y cómo proteger tus datos personales de mensajes fraudulentos.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Interbank Contigo: filtración de datos, qué pasó y cómo protegerte">
+<meta property="og:description" content="Información verificada sobre el caso y recomendaciones de seguridad digital.">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --verde:#0a7d3f; --verde-osc:#064d27; --verde-cl:#e8f5ed; --verde-med:#bfe3cc;
+  --papel:#f6f8f6; --blanco:#fff; --texto:#15231a; --suave:#4b5b51; --linea:#d3ded7;
+  --ambar:#9a5400; --ambar-cl:#fff3df; --azul:#24557f; --azul-cl:#e6f0f8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--papel);color:var(--texto);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--verde)}
+:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+.salto{position:absolute;left:-999px;top:8px;background:var(--blanco);padding:8px 12px;z-index:200}
+.salto:focus{left:8px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2}
+.ic{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* Menú */
+.cabecera{position:fixed;inset:0 0 auto 0;z-index:100;background:var(--blanco);border-bottom:1px solid var(--linea);height:68px}
+.cabecera .in{max-width:1140px;margin:0 auto;height:100%;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--verde);text-decoration:none;white-space:nowrap}
+.logo img{display:block;height:30px;width:auto}
+.logo small{font:600 15px system-ui,sans-serif;color:var(--suave);padding-left:10px;border-left:2px solid var(--verde-med)}
+#menu ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:6px}
+#menu a{display:block;padding:8px 12px;color:var(--texto);text-decoration:none;font-size:15px;border-radius:6px}
+#menu a:hover,#menu a.activo{background:var(--verde-cl);color:var(--verde-osc)}
+#menu a.destacado{background:var(--verde);color:#fff;font-weight:700;padding:10px 16px}
+#menu a.destacado:hover,#menu a.destacado.activo{background:var(--verde-osc);color:#fff}
+#btn-menu{display:none;background:none;border:1.5px solid var(--verde);color:var(--verde);border-radius:6px;padding:8px 12px;font:600 15px system-ui;cursor:pointer}
+@media (max-width:900px){
+  #btn-menu{display:block}
+  #menu{display:none;position:absolute;top:68px;left:0;right:0;background:var(--blanco);border-bottom:1px solid var(--linea);padding:10px 20px 16px}
+  #menu.abierto{display:block}
+  #menu ul{flex-direction:column;align-items:stretch}
+}
+
+main{padding-top:68px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+section.bloque{padding:64px 0}
+.bloque>.wrap>h2{font-size:clamp(26px,3.4vw,34px);margin:0 0 8px}
+.intro-seccion{color:var(--suave);max-width:62ch;margin:0 0 28px}
+
+/* Inicio */
+#inicio{background:linear-gradient(180deg,var(--verde-cl),var(--papel));padding:56px 0 48px}
+.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:32px;align-items:center}
+@media (max-width:800px){.hero{grid-template-columns:1fr}.hero img{max-width:180px}}
+.lema{font:700 clamp(32px,5.2vw,52px)/1.1 Georgia,serif;margin:0 0 14px;color:var(--verde-osc)}
+.hero p.lead{max-width:56ch;font-size:19px;margin:0 0 24px}
+.botones{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 20px;border-radius:6px;font-weight:700;text-decoration:none;border:2px solid var(--verde)}
+.btn.primario{background:var(--verde);color:#fff}
+.btn.primario:hover{background:var(--verde-osc);border-color:var(--verde-osc)}
+.btn.sec{background:var(--blanco);color:var(--verde-osc)}
+.btn.sec:hover{background:var(--verde-cl)}
+.sabemos{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:40px;background:var(--blanco);border:1px solid var(--linea);border-radius:8px;overflow:hidden}
+@media (max-width:700px){.sabemos{grid-template-columns:1fr}}
+.sabemos>div{padding:20px 24px}
+.sabemos>div+div{border-left:4px solid #e2b866;background:var(--ambar-cl)}
+@media (max-width:700px){.sabemos>div+div{border-left:0;border-top:4px solid #e2b866}}
+.sabemos h2{font-size:19px;margin:0 0 8px}
+.sabemos ul{margin:0;padding-left:20px}
+.sabemos li{margin-bottom:6px}
+.accesos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:28px}
+.accesos a{display:flex;gap:12px;align-items:flex-start;background:var(--blanco);border:1px solid var(--linea);border-radius:8px;padding:14px 16px;text-decoration:none;color:var(--texto)}
+.accesos a:hover{border-color:var(--verde);background:var(--verde-cl)}
+.accesos strong{display:block;color:var(--verde-osc)}
+.accesos span span{font-size:14px;color:var(--suave)}
+.accesos svg{color:var(--verde)}
+
+/* Línea de tiempo */
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filtros button{border:1.5px solid var(--verde);background:var(--blanco);color:var(--verde-osc);border-radius:20px;padding:6px 16px;font:600 14px system-ui;cursor:pointer}
+.filtros button[aria-pressed="true"]{background:var(--verde);color:#fff}
+.linea{list-style:none;margin:0;padding:0 0 0 22px;border-left:3px solid var(--verde-med)}
+.linea li{position:relative;background:var(--blanco);border:1px solid var(--linea);border-radius:8px;padding:14px 18px;margin-bottom:14px}
+.linea li::before{content:"";position:absolute;left:-33px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--verde);border:3px solid var(--papel)}
+.linea li[data-tipo="comunicado"]{border-left:5px solid var(--azul)}
+.linea li[data-tipo="comunicado"]::before{background:var(--azul)}
+.linea li[data-tipo="confirmado"]{border-left:5px solid var(--verde)}
+.linea li[data-tipo="sin-confirmar"]{border:2px dashed #d39a3a;background:var(--ambar-cl)}
+.linea li[data-tipo="sin-confirmar"]::before{background:#d39a3a}
+.linea li[hidden]{display:none}
+.fecha{font-weight:700;margin:0}
+.etiqueta{display:inline-block;font-size:13px;font-weight:700;padding:1px 10px;border-radius:12px;margin:4px 0 6px}
+[data-tipo="confirmado"] .etiqueta{background:var(--verde-cl);color:var(--verde-osc)}
+[data-tipo="comunicado"] .etiqueta{background:var(--azul-cl);color:var(--azul)}
+[data-tipo="sin-confirmar"] .etiqueta{background:#fbdca5;color:var(--ambar)}
+.linea p{margin:0}
+.linea .nota{font-size:14px;color:var(--suave);margin-top:4px}
+
+/* Tarjetas */
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start}
+.tarjeta{background:var(--blanco);border:1px solid var(--linea);border-radius:8px}
+.tarjeta>button{all:unset;box-sizing:border-box;display:flex;gap:14px;align-items:flex-start;width:100%;padding:16px 18px;cursor:pointer}
+.tarjeta>button:focus-visible{outline:3px solid #f2a900;outline-offset:-3px}
+.tarjeta .ico{background:var(--verde-cl);color:var(--verde);border-radius:8px;padding:8px;display:flex}
+.tarjeta .t{display:block;font-weight:700;color:var(--verde-osc)}
+.tarjeta .r{display:block;font-size:15px;color:var(--suave)}
+.tarjeta .mas{margin-left:auto;font-size:22px;line-height:1;color:var(--verde);transition:transform .2s}
+.tarjeta.abierta .mas{transform:rotate(45deg)}
+.tarjeta .detalle{padding:0 18px 16px 76px;font-size:16px}
+.tarjeta:not(.abierta) .detalle{display:none}
+.tarjeta .detalle p{margin:0 0 8px}
+.tarjeta .detalle ul{margin:0;padding-left:18px}
+
+/* FAQ */
+.faq details{background:var(--blanco);border:1px solid var(--linea);border-radius:8px;margin-bottom:10px}
+.faq summary{cursor:pointer;padding:14px 18px;font-weight:700;color:var(--verde-osc);list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;line-height:1;color:var(--verde)}
+.faq details[open] summary::after{content:"\2212"}
+.faq details[open]{border-color:var(--verde)}
+.faq .resp{padding:0 18px 14px;max-width:72ch}
+.faq .resp p{margin:0 0 8px}
+
+/* Artículo */
+#conoce-mas-sobre-el-caso{background:var(--blanco);border-top:1px solid var(--linea)}
+article{max-width:760px;margin:0 auto}
+article h1{font-size:clamp(30px,4.4vw,42px);margin:0 0 20px;color:var(--verde-osc)}
+article h2{font-size:27px;margin:38px 0 10px}
+article h3{font-size:20px;margin:24px 0 6px;color:var(--verde-osc)}
+article p,article li{max-width:68ch}
+article li{margin-bottom:6px}
+.volver{display:inline-block;margin-top:24px;font-weight:700}
+
+footer{background:var(--verde-osc);color:#e6f2ea;padding:32px 0;font-size:15px}
+footer a{color:#fff}
+footer ul{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:6px 20px}
+footer p{margin:0;max-width:75ch}
+</style>
+</head>
+<body>
+<a class="salto" href="#conoce-mas-sobre-el-caso">Ir al artículo</a>
+
+<header class="cabecera">
+  <div class="in">
+    <a class="logo" href="#inicio" aria-label="Interbank Contigo, ir al inicio"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUgAAAA8CAIAAACLsrQHAAA9gklEQVR42u296ZNdx5EvlplVZ717742lgQYBEgRAcJeGmyRKQ8maeTGj8QtPhOc9z4vwn+AIh/8If/QHLx+fI+xwPHveLHqjXZRGpEYUF4BYSeyNrfe737NWVfpD3Xtxu9EAGptEUTiBQHR031unKiuzcvtlFubKIEAnUu+eWP2Hd69dudnxXRml6uTFVrOegECSZJjh9/oQoutQUk8gUV/52q7/5X94+SuHxgEgybTrECHCk+fJ8+QZeaQUmKT60wuNY8dXbix2W928K3Sa61wbIIAnIvPkefL8IQo2ACw3kv/082s//edLdcVQkFqzMpxmGgQCIP++1fWT58nz5LlvwW51888W2j/9aOnz3y7BZIgzIecGmEESCASGL4dY8/C/kQd/fwbJlvMB+IN3Kr6s63ps5NpavB6eM+WvT65+8nkjyTTUfAgkIrBAYARE4C8P+Uzf8OBR2hH+fmR7y/kAIAITIv7B+j9f1nU9ZnJtoW8enjPl3//q+tWlSCnjTIdGIBIiIjP8zgJmCFsf8o/0FSi+SDrjizafJ+v68pFL/uO/3EgyE6VKSQIEMAwAvzO3GhFxINlPnPknzx+Vun6sJoxcutEFgX2P+vGoToTbo+uICMzMZmAZ4GN0xDSbjFVqcsUaARnYAHvoFIQnUfwOqHzX+QAAMgABEJJL0keHkP4QOTU3OuVcsdZsLD2/BOt6TCKNgADcVnFickQUgAioWGswLsqSDByUD8OZEgQC4eMwiKk/+X4oABFpcHQgAiIyc64Ma34c4RUeHCaK1VreuZGu30jrPRULpBxMbtQub+Kl0r4xpwQAhvlx+9t3mo91PjWwT86YU9rlje/0xn10AcAA0xfeLx1yXs5qKW/dSNeW02ZsUgJCgD/cdT0+cmk2Vp10dfJR58JCsuqgCMlFgK5OE852ehNfLR8Yd8oPw5lSBg4zG34oQ3gglX05ttrYGHPrpDDc/2cZ3ABoA5LAE44jAECZR+zUGzACyJLvVHfho86FC/FiV8UOisRkucmOlvbvC6b6gg2GQDzWHb3TfCSSYaNZT7i1V8r7x2TpD4tTDbAABIDMqJvJ2kedC6d7Vxt5R6JgZs3qD3Rdj/vJjLoUL/2s/ump7mWHnJIIGLinU0J8uXTgcGF3X7AflDOlNuaBneoh5AsRiBAR7PGNiGw4B8PGCjsDA2gGZYABCCHTkBsoyLFKOFXzAaDRyRrdLEu1dbsfMstm443Wt2ip6Dftcz9c/3ghWcmNdkhEqscqzoD/avK1wbHDj9UWv/N8lCDKdMYm31/ce7CwKxSuPc7/UPQPM1vC5ayXsubp7sK/NE+vZA1JUhvNJvtDXNfjOwQJUCAZ4LrqfNq98svmqdOd80RuIHxm1mwm3cqcP6VYw8PZ0HL7Io0I1kHdrJMRwIBWBgxv0Ma+EIKYgQSGBRkGIvSkIAQAARC6olJz904Xp8d9ALh0o/vL4yvL7S5IIk9qww/Pc/aHxOQ30vUL8eJysg6IiIJVG/J4JWtlRj0Y+YZhgYeeDwASqBhMVnFrDOCRI+7giPL94wAfYJ73NfLGwAHHOq3n3cWs3kzrQBJ0DiatuDUA8MkVGwWbRxIi+Kjnhg9Ht8dKYStEsc6WsuaNdL2ZrgO5IDxgA0C+cFXfO3244Nn2pVoK2qSTMzaDNTEoA8oAEeQacgNFZ6Lql0OpNHue2Dtb2L+ruHem6HtCKy6Fct+OQrXseo4IfAEAxz5vfHa1vXyxCZ6UITLjozLNEVEgSRSABIACSAEBEg0D8g+mpvoRQHy4+QABGezPh9loNgYYB3bEreFtdhhh+97pQ85zOyMzbo6SEiL1ocgIw3UNErbDaRhg650P3fRH5XX3R4YNedRHOP6jorBlAzGgFQIxAAI9qkiX3M4JAwCsOU9ymwwDHupkSYTGcBDKyR2FwJPMgMwFV1Rr3r4dxVIotWHP3SDYSnG5ICeq3gaXIzfFQIIyIJke6RYIoIDcovALwmdgiSJiH5h9cglo26fySPAebh0JPOLE4PZigJvmQ0gJMCAF5DkkJQoxmNWG4hbc1iRHdchDznObI+egrcQSgEDhkhMIVwpfklSoANHSeWiw2JmI0XgQbpjhg01v+F3aFGlCGH0vPiioa/Qt8CgoLIC8Aa2AXF/4hg0AuOSIbbDlJhQQb5zV9jU2Ag91MoIykBkoOlNjvu+KNNNzM+E7r87OzYRZbjyH9u8sVste6AuBCAiCMPBFIZChJ4mAGcRtspsrYwbHLD/qY9UwazaaDQMgsGYDbLYE/dzp6waYBzrHITHI5XButBmoB0IiQMJ7nEsb58MMoNkAazs9fiAblQFMfzS7qkcwz+2MbMDYjJ1Aq3nYsLGrQzYDOptRqdZsNDChGBUwO8N+HgiRALeJVLvL7mz6mB2fkMSt/Mz9sdDwLXYx9HAUZugney2VNBvDBgF5hFz3mo/pn1V869gSSAIJAeU9LXDWDMx+ICd3FIq+NAygueCJas3bv6vkOZTlZijYaa59V9h42N1PiVwZbUyuOPAEALR7udZsD5zHYjL1//V/HgT07u0VW3iQ2Kgzc9YA4KBwSW4hCcB31wwj8+HBfNCASU2emkyxlkjWa7VKGwHsRgKgRNo0smXoW5759uYJ28iRDnnlLiMH5PZ9bDDmttUB3OI9wyyRJArZ98mNjZIys9yaknxPvbfl7li0giWdPb43jb+dPdroAG3xlu1RGO4q2xu4kUfMou3NZ+Be4H2a4oggCfNEgzLTO4v/zdtzh+YrcaYFwv6dxVrFKwTCJrgCT05WvcATZsCL9zwvHEnEwGCkIICBA/9FivdqNpYXN8EqGqq3nDUQcMqt1GRx0xcVK2YWKLaDFhwwPgJQatRSWr8ULwGAR65lGgK0/JeD0kYHwpt0Kh45Q6ax8wSA22PO95qnBgBx2zGxSVdb/Xn7yCtZAwAm3cowj2XY3OZ037JLDRvFisCx27yedxqqK0kwg2Y9Jos27zjqKlsNdhe9Nzx5R39Zzzt11SEkBx0AyDk3bMZkaXT8be7R0FqxGvj2DzRUbyVrAsCWFDZsGIDwkXmWt+YD9+5BcA+NTdbwTnWt5Hz9xak3np+MEkWIsxP+XRJgWW6Y2cJF7YlNQ3dkAFmhocV1v07V70SqEVCiTdBCpNM11emqKDZZW8ULycpq1mKAaa+615+yKsshOS5LU27VJ2fEr7u3/WHAIBCQ7OnkVG8BAGbdmidcAMiNtvQkwJwVAs4HM69XDlrB1mwsqMuKdKTTlopizjKTRzptqd5CsnrbPNkhZ0KWJ92yP9C0W8JFhokZAOjqpKvjyIyMnK6upC0AmPIq+/yZfcH0lFt1SQoU5jaVY4AVa5cc+8blrHkxXvw8ulHPu5IIgRTrqgjng5myDHxyyzKccMoBuTQ4qu5ERivSscnW8nZbRYnJ2iq+HC81VY8QHXIAIDc5A5dFYT6YHnNKY7I44VZCcu+5R5vsoNhk63mnpXqRSe0SeyZZSFaX0yZsReEJpxQI7y4UfrBQ/3A+kU7X8nZickLUbHo6iXQKADNebac3HpAr727noK3xMuw6YrLm1UpOtejk2tx9Eo6kQcgTt9iKLzboyDq9QwUYm+xE98p7rTPHu5evJ6tdncYmNWwMsIduSfq5yQF40q29WTn0nfGXXio91Q8HspJIeNdAiA3gOigMUEfHH7UvfNa77lJfrTEzARpgQmLmMaf0zdrR54p7JpxyX+0Ae+DaDx/vXPq0e/lGVl9MG1eS5ZbqpSbXbDSYTfN8q3L4nbHnXy4f6KsvoxySmzxeZZREQUiZUcc6F091r97M6jfTuh05MXnGCgE8dHb7k382/spfT71ZdUIPpTKbkEaomVPOHZIAEJnsn9Y+/P7aby/FSynnwCBJWAM0FF5ReLu8yRdK829VDx8uzBWF3/cngUfjSaOi2FbRmejGe63Tx9sXr6drXZ1GOgUwZqBjmIEQjdGhcGe88Tcrh749/uLLpf133yPun5tIg6PtVO/q+80zxzqXrqWrqcktF/d0mnIOAKMUnnLH3qwe+mb16Mvl/QLJsFGsN1H4/uLnAwVAfSAqRCY91r30y8bJG2ndJ7dn0kvR4lJWD4T/b6de/2+nv7bbm5D38QIEq4e15sRoHAb5eQSgMtDbf6A1egYMQV8HLmaNpaxxPrp5rHPpveaZE93L7WQNWAFKIKfPcsCgYwAGt9bMe5FOVtPGrmB6tz9RFsH2/FgmIEbIWK1mzVXW/WGHMU6TAzKgMxfu7OnUig0DCBQOCgBYyppne9d+tP7J8c6lm1l9OWuupCugYkACdAbltwZ0DADgVut5JzZpZPL94eysW3PJAeChVrETdskBgFinn0U3flw/9tvW5zezxnLWWk2WQSdADqCwwZLLycp8MB2bbBLLt2lsBjYuybIMEWAxa3zSufj99Q9/sP5xlncAEdiAdU11bglbDiavJMurWetGZf2F0r5pp1IQ/ujEYATD11S995pn3m+eer/12cne1WayCkYBCUAHwIwoEwIdg8nBrdo9Wkubo3t0R3sNINbpYt443rn829bn77XOnuwttONV4BwAACUMcpYbOMGprGYtZbQv3APBbCA8F2k7MZ27JPBs5hABezpZzlsnupffa5z+RfPUStb2ye3oaCleAuBnBkrFAN+HYNOgFIuo7xIPdHL/DP2Drtiz/mpmtItASHXV/YfVD37WOH4pWlpXnXreiXQKwgXwAIVA4n7KVAMK++Nn0fXrydI/rbx3uPzM3+741tfKz3rCMWwEEvPd7PJhlBVJMstB3JUJSCBlOgZWnizsD2f3BdMF4VlfyzJ3ZNJ/Wvvg+2sfnuouNFQ30RkDAHkgBYABICCJgMwayLEpm1O9q+t550Rv4TtjL/319BtjssQAirU9JobWimZzsrvww/on/7z+0fne9cQoRAKUIENAOSjMw5IIAupbDXy7j83GJ3dMFpez5q+aZ/55/eNjnYuZUUAukbQixACMEthYC/NY58KVePHDzvl3xl58u3rkaHHeFw4AaktJAGWMIAKAG+n6/738L++vfdjkzKAEEYBgQBRAm2TIIIFRAPj5rT16+m93fOvrlUM+ucNp4EYstwE+1Vv4Sf3TnzaOn+9dr6tuxgaEC+DYsB0MfO8BJ0hAAFYnupcMMAN8Z+xFq7cZQLEhwPsVEmZWYKz1mJrsZPfKu81TP6kf/7y3sJ73AMlBkZs8cEqvlg/897N/+kb10IRTVkbfh2DrfoKIjQGUo1nWLwGgv2/v+QNNdbq78OP6se+vfZBnbRAuoBMIj0nmrLVR2tgzmwil5wQOCgPQ00k9rl9V8flktUyOC/S12mHLIgr0vQ5sZDDKaAADfVwKatYaEdgQeXP+5HOFvQeCWZ/coa+1lDU+6lz4p9Xf/rRxPM57IJw+47AmcgLhMkNkEjY5oJDCE0CKTVfH57utq+kqAh4uzr1cfCoUnq3Z4H7Uh2OTXoyXf1w/9sP1j093r6Y6AhQhhY4saDDa6NxkDMwgRlNZt/mEyIiK9Vre/qRz8Uf1Yz+rH491bJ08w6YftEYiFESORCKgSPWirHUjrUcqIoZZb2KPmNg4cl8bt1R0vHtpof05yFD6E4OYsdGgN6kkQY4jAgLs6GS9v0drZeFKxteqB0PyAECzHnqwik1Px5fj5R+tf/L99Q8/aJ8DFQF5BafgUcmwzlkr1sC673cgEUrfCV2SkU4Sk57oXnaQEMAX3v5gJhSeQHoA5LbNzNuJrebtXzZO/cPq+x+0z4HJQISSdaq7UvhfqTz972a+8e9n3rafTE1+f6Y49lFn8CV7rE813NdTvYWf1I+f6l7JVQyISK5AYdjkrI1JwWRWvQCQEW6G1hNjDQwiAOFHefvvl36egnkm3LHDGx8mYO4SywBgzQwmA5MPzEgE1lYzFNzKnD+1N5iecCvDEP163vn71Q++v/7hh+3PY5MCkkSJgLmOQfWMLI17EwBwNY4gbwN5ijxFBEAChQZIVXSqe+Un68ddEC+U9tmAnD0yIp2e7F75SePEP659cLp7JdUJkWu9egTKWRmTg46tRdASQWwyw/1SRB4elMwChSK3kXffa54VQGe6V2MdgdGABGyANbAGYEBpUBgUmqSDgshhFKzjT1vnirJ4uDQ/4/YTAVaDjWI8fHIAJbBRKhkh3Sb6Cs0uEzsoNJjBHrX+fvEXXZPv9McPhrsY2AI5JQoC6ujoWOfizxsn/3n9ozPdBdAZiAAAbTgzM8rYnbLzH3BCMjTjyc10crxzKWfDCN+pvfBC6SmXJCDebxkmDjqKZkad7C38pPHpp61zYFLhFH3yorwDqhe6lVfLT79aOjBkYIEk4cljzWBAxbqtokvx8g/WP363cWI5azrCFyiELQgDKIlg3J8ac4rWBc2Mqued1bzdUV0AluSWnYonnPVkdSle/Hnj5LuNU9+oHZlwyoP6262l2oBh1kXhTwXTVVlwyemnuFgDQEjuLn/ySGHuucKeSbcikTSb2GSneld/VD/28/rxWKeecBntYcM1t7qzNL/bm94XzDDw5Xh5JavHrLTRkclik+VG9YABeDlrvFs/FpAz5pT2BTM2MoKAddX9ZfPUD1Y/ONm9lOpMkAxEoNkoVgZ0UQYTcqoo/EB4AsWEU3423B2Qm7PSrOkWxtgQOkhOW0WftC8q1jfTNQCserWaLEoUgfCsqoxMGus0NXlXJ12dOCh84ceIiYpPdi79cPU3ITlvVA95KAFgVBsTYkH4vj8x4Y3tCmZpkNe1wo+DPHZispbqratupBMBGDplX7jrycpSdO2j9vmltHkw3DU4ldhGjjLW56Kbv259drp3NdGREH5BBsqYnHPFpiiDcTlZlgV/AOy3nLCuOj2dIKCHDhDHJjnZvewiCcCSLOwLpt37FDcGFkiE2NTRh61zP1j94ETnUmIyTxY8cmOdMJgd4c7Xxp5/u/bcfDCtwDCzRBLwRLBtGJ8EAHZU9HH7ws8an/64fux8dKOnU48cQopNakzuy/BIce7t2vNvVA5OOBUAXsvbv2599pP68d+0PwMVKSBDkJjMoACntJI1/8/lXzRV9y8nvzrrjm1p5xAgEmY6A1YT/vRfTb729eqRKbdiLWoNjAAChYWgWhQqIXV1cqa78LP6iVPdhVj1AIkZDLAyqiDD1yvP/u3s28+EuwLymE1sspbqXUlXltLGzbTxWe/aid6Vju4hUltFx9ufS3L2hTNVp1CRBRclAKxlrV81T3/aOpuycmXBmnaASIBFGT5b2P1W5dDzxfnd/qSLQpKccEoVJ4x0lrKSNEixMhORAJGYbClrRDpWOgqc8ovFfUeLe6e92pw/Ne9PA8DlZPlqvLKUNc70rn7SudTMW5q1g9KVhbVs/T8v/rxjsvlg2n5Y8wadXKRgd7jr2+Mvfnv85SmnasWM2QAAIlkswLV07Xjn0nutM2d717oqzsGAyQwgCNcw38zW2yoqy1DiLbciNfmNtL6YNXKjASUDZEbZQoOiDA4Wdr1ZOfRCaX6HNxagC4Drqv3r5tl3Gyc/7V7uqihB46BEpFTHn7bOSZQ7/YmSDGbcat97vye8rF8PaTSzZvNB+9z/ceOHv64fW83bnlN0yY1UpPJOOZj6i+m3/mrq9VfKB6qyAAAajS3ffiLYfQEDwJz1ctb8PLpxIV7s5m2wFjgwABRl+Exh7ttjL/35+Csvl/cPvzjhVAJyQ+F91ltYydqpjgHRI186xUwl7zc+rcnwW2PPizt3DiFAK5VF4T9X3PPO2AtDs/NOT2by91tn313/aCVbd8hjJABwUE551ZfK+/5y4k++N/m6uxGvclR1F7PGYlIfcwrn4ptGJ1KGBNhV3Qvx4rnoxuHCnE+OK6QVhptZI8qa5BSLIsxYdVUPWI+5tTcrh96sHnqjcuhocW9BbED7t0w0qrH7hj2gAmNMZsCUnPLh4r7/avzlV8r7p93aLn+iIkIAOFycu56sLWeNKbdyM2vUs6YB5QvfQ9FMo5vR9V+3zp7sXBmTxaIIbHzYGrQ1p/Bm9dDh0t5v157/Zu3onYjc1cmcNzHmFMdl6VfN0/WsoYUryUNHAsCp3tX9wY7ninsCcm0nRsNmNW9dTVabedtB8kRgmFOdsMkrbu31yrNvVQ+9WTl0pLjHJuT6nCDLDLCcN8+pLrDxheej29JpL29fTdeaqgfbzmYbZptNlChyzv61dfbvl3710/WP28mqdIouuZnJFKuZYPr1sRe/N/XG29UjDskhKG1bAJU/kmdYHuCQ8MiRtlMNYMaawVRkeKSw59tjL/7F5J88He4c/eKR4p5Jt/J8af4H6x//3cqvb0aLKGQoi4Ix10mepYtpfVgceueQeD+ymhkV6fROgj2MArR09H7r7PHWmR6AJ0IDDMBVWXireuhvZ7/5cmm/exsKrSTCQuDvdMcSk/+/K78GnSh0JLkGZc5qMW3cSNannEpJhNZ3lUB9+JdlR5OBTmZL+/5m+uuvV58dk0VfuLeHYOCWjz0I/FiPFLAsC88V9nxn/OU/G39lbzDlkeMM4MwlERwId8z5kx65J7oLi+l6S0WKtbHJMBl2dPyr5umyDF8q7S9KHwZ9RXZ44/9u5uuKedIt3+XodMk5Utyzwxvb5U18Ht2oR9dyKAayoBiXs+a/NE+Py9KsN7bbGydExbqpos96189G11aTNQVQoKJESkwGqjdT2vc30197o3rodgocLs5FJv0sur6atVqqZy0LBgYEB6VPjofOdqJTCGiAM1YWxLmSNf/j4rs/Xv5lO+84btkTXqrjTMWT/tR/PfX696beeLXytDOwu0fdvSeCvSFhmLNmAJ9cSR6iyE0GJi1741+rPvft8ZcOF+YEUs46MzkCOiR9cvb4kzu98Zz1x+2Ly/GyZpvy6Sd+IpOu5e3U5A7Ku8IAUbPu6Hgtb/vCHZriNED0IKJmI4E6Kj7dvXouvtnNO+CUBArDuUAx6ZaPFPe+Vnm2JguKdc+kLkqLb7E47aLwXSmfLeyaD2YudS4miIRCiJCZL8fLF+LFZwu7bJyvoXoShZCBQWFrPBDJFf4ef+qV8v5d3jgA2F4f1qq0NeR0WyYHAQiITc4mL3njb1Wfe6f2/MHCbtk3klXfrkb00XGFPBjueq1y8Ea2fqpzpatjBCLyhOsxwMne1f3h7MHC7jIEAJCDIcCQvD3+lH2XDVPbNw4hjtQvjMWSCEoiECieCXcudC4m/ey27OrobOfyHm/y22Mv7vbGASA2+Y107fPoxnLWyE0G5A5Q7qLoVo8U5r5aecZSIBpQIGftk+uTe7g493rl2Ztp/WT3SqRjg4JIEoYIcCNdv5wsh8Ir9FE3dzTANWsXZUWGhLiStX7eOPFu48RSvCTcakEWY5NmOgmEd7S077uTX/169YhLsh+aRRBwC776RLBvHXWRTq8kKxeT5Y6OEYVEkXMMKqnKwhvVZ58r7BFIhlkgWXQkYT/5KZGeCmaeDndciK7XVVexJkBGAqKeSi/FS8+EOyecig3/mDs0obIARoekQ7ZfLAhga3balwqgrk4+6Vz8RfNkI++C8AFFxkqzLopgpzs+5ZRNX1FA/4sjZ5bVvQXhPxXMnAhmlrOWPcW6OrkYLy0kqxlrAOjp5GKy1NGxQWQkzZqZJXmTTnnOnxoC8hwSol+pYizgnLdaEaEAo0D1itJ/o3rwSHGvRDIABOCgFBu/VHWKb1YOLWfNxaTeUW2D0kGHmbsquZHVb6T1xGRbptZGouVoy5tGg8/D89QjOR9MT4Wzi2lTsyEkrfOG6l1P1mKdDqCayUKyci1ZTUwOJBFFZhSzLjnlF4vzb1YOlQaYFoekPUIE95FCVVl8q3JoKWvcTNc7eUuT46BkoOWs+fP6iQL5027NCraFkd+e2dLAOWuPZFUUFOsfrH/8H5feXc6a4JSJvJ5OcpO4Mnyh+NQ7teefK+yx0TgcYApGR3si2LeeyCQX46Vr0WKiU4ESAQnIlcGsN7bXnw6EZ9jEJvdFPxZq67EkCgKsyML+cHYumIl71xOTEgnAftKhZ9Kc9XaAR/3WBHCr7oIsfsOqbsTMqBvp2pV4mYGFLCBSbnLgvCSDg4Vdz4Q7Q+EBgIPC2QpT1dPJhXixqxNACUjM2kaPHRw4IACJyeuqk7JiIAAyYAwYQU7BLZdEEJvMlqbwLaTanQL+qIENa0e4FTl1pDB3INgRDmjokRQj6A7bXkIgHQh3PF+c/y9rvzUqBhE45Bs0ucnW0/qNtB7fEmxbP9P/FgKOBpw1G0LMWUc6yYzKQXvoMPCFaDHSqV07AJP1Z3WWmkwP8mQ5q5aKLO4aySEUuVHAecmfPFp++oXSPCENi3Oo35WzD2shpP3hjhdL+360/gmbHJAEeQawq5OL8eKFeKk3OD74DgajQOGiI1B0dbKcNX7eOPGvzTMGOHArucmVyQLyDhXnvzv51a/Xjkw65WHX3dvNpSeCfeuJdXY1Wa0nq4qkK13NRpA74Y7v8ac84QAAIYmRQh8ElEi2jjIkb86bnPMnryYrPR0j41CNSBQSxaPB2CJYOJoBHiArGVgH5M0HMwfCncMiyi2fs71rP6kf+6h9fiVbz43tEGyKItgfzO4PZgrkDdCIRAPxsQ1mmdmwttkXiQSAyOaeOMXcKAZTc8pfKe3/RvW5mlOyNHRQ0EhVGQEaBGO0g6Iiw13euEsOGAWkBAoCSkxvLYkWkuWhXjVs9KDubRNh1/J2R8cOyq6OL8dL61nHAFdlQSCd6V073r20kq7lRgfCowFihG8DhAytgAGgTgfk7vLHd3uTReFbCgyNgn43MGaJWJHhbm/CJxeMBjIIyIAEKFE4KOhulbygmT2SReF3dPzb9rmbaf1k70qad0H6bHKtU1f4zxX3/vnEq3858ZX9wWwoPD0ov7udu54I9q1Hse7qWOkYqDA8QQtOqSJC2yubcHO53DD/CQBF4VVE4KBgMAaEdY0V666KW6pXk0XvoaktgUoyqMiCRGI2jH3WMWy6OrmRrludhoAZ54nOMs41s4sSEOp59/3m6Z81TpyLbsQ6ccjTbIxJM6NC4ZZlIPseKVjnfJTXAViztqb7tk8o1MDMyhHetD+10xuHgVoTWwWReIDuKMlg3Cl5spAP4BzMJldxR8fDFn8CyBmp0hlWd7VUdClZjlTikBXs5fW8AwAVEQqkK8nKuehmrCIgd7gK3ChyBOigcFBsmqEACsjxhCsHf9qMWgVjZ+uRK5BG/s4CKRReH3x2B7keMlLXJKe6V1az1nreXkzrgiQAAZtAeIeKe/5q6vVvj71oYz22hJvuYDE9Eezbne0NvZRtIdfdG2IMm+ObAWiQmQnRkIxMejleuhIvT7lVmx8yYB5VkxjDLEgokB0df9y50Mi79t2CREN1r8TLzbwDSB5KRsiNtiAKAxyI0CUnUrEByFhFOk1NPqzfMFtBHwd1CHchHdDGz9j6IMMmMZl1jy0Nt3QvcdA9OyBvjz814U+u5J3caNFXSDRaOo4DCenq5HTv6q+ap493Ll1P17o6iU1mN8uwiU1mUxIOCkSMdJqYjIRPQNZch0H1GI+cL2bjbzbN8y6cc6faxX7Dkzt17GEAZgFokDKTL6b1et7xyFGsI50wCkSQIKa82qvlp787/vKhwm6BpMBYZ+9O5+wTwd6QUnZQIIrRHoIjmuoeCbOcdc7abOg/RRmret6t592c1cPPMGfdyHv1vJMb61wBASE5HRV/2D5/sruQG4UAkkQj763GS6C6gARAAAYAQXhALqAA1jEwsAlk8UAw+0xh16RTkSgsTz+Y12BzCgMKYL9jD7CDVBZ+UQTyNjV4G5Sgj7WacCplr7auk0FiHEcjZgygWacmW8lbxzuXPmh9/n7r7KneQiteBVb99XI+iCEOq68ASIIIHHLRlm086OrEXXvjbOSBW7/fTsce6+ulJm+qLjB75ArqX7Fw/8bdk2fjab1pA+6pqe6krwYm1rAN1cNMjAdmZ3o1Xb2arsU6JaR+8T1Qxvly1rROfR8UaQsYZdFW20L/WLGNLzSoCFiBUz5amv/z8Ve/M/7S/mC2IHzNxsKhH0C2mWHYWM7WfmmjwaiQ/KfC2f3hjsIAzkFb6Rke6r2+ob6RlQddwQCA2XRU71x885fNsz+tHzvXu1pXPcUGhAfg9jH2Rvex3AMYXP8l5GiWYqu2MA+0v/dt12w9NKIGo1hXhL/DHQuE19ZRM++mJo9ZEUBq1HJa/7B9bo8/qdk8X5yXSDZidyel/USwfxdWgPNwwbMhj8cmu56uX0/XYpMRCtv8tl83y2wDtAYYmF2SjvDtnxwU1sGzV2qFwiOAgJxZb+LN6qFvVY++XN5vG7ZmrB5YY7skx5zSmFN0UQIYHum16qB075HGv7XS1OQrebOdtrRR1G80hkIE4QDoRkipyd9vnv2n5fd+0zkHOgVyAxmi8A0YiaIo/DGnVBGhRy72+wX0e60spY266lj7/It0BaQN0zAChMJ7vjS/wx2/kiz/cP3jdrwqZEGgTEx6sntFAGYmlyhs8GyQZeQnwbPfjxVgNtzLfevs560+yXcWbLZdDa08I/KgN1hA7phT8oVrmHPW1I/YC8XaMI85hX3BTFEEirVHzt5gat6fnvMnKrI4JktjTnHYhvl+LQsc9BgBgEB488H0fDATkgcmN7aMDGVk0ivx8qV4ccwplWWAgNy/dwU3upnMCIZNV8VXkpW1ZEWRCKhgcxNjXm23NznE5HV08l7r7InWGeCcZIkA435hHBTd6qHC3JuVQ8+X5nf7Ew5Kw8ZO8nqy9p9W3v9V8/RK1uS+efNFuSQQAW2tUUN1Z92xfz/zjSvJ0iedC6vtzww6Ja+YASU6Ptm9rAEQxTu1o0eL8y5JYBjm/J4I9u/z2eiLbtbt1hHd5NIPY6xF4R8s7Dof3zjZudLTMSMZMGzyqlt7rfLsvmCGwaRGiUHbAItMHHeK88F0SQSKjUfOnmDqQLBjFOesjCIk7KPHHtCycFFUZKEkAweFtf4JyZDs6fR8vHgpXj5anEcIGVhvdR+VGbgtEkVbRWneBbdoY40+ebuDmafDnWUZGua27p3pXT0f3YxUJJ1SSRYyk0swVbc649QOFne/XHrqzcqho6W9tnps+BwId3zUufBR5/xm4/+L0VBAAGWsezp1UDwd7tjh1d6uPbfeu7akk1QnAoUkJzbpye4lF9AFmvXG9/iTMCiM2cQzXwjBZr4jHutLqsZ5eFkFbiYFj3bbGh7ntmJp3Cm9XT3S1fFy2rwUdRglswFWZRl+tXLg7erRgvTNoAEIgm1mAA7KUHjWKyOkgDx/IxydSFgQq3k420RZXCciodD2sgumWGc30vUbWT02mQWiaDabmijbLK5VrbJ/TUofu8JsitLf600dCGfHnVLG6mR34V+ap5t5F4RnUPR0ojkfcyqvlg58vXrkjeqhXf7EmCxukmoA6Ko4M8qMZOBtl+IvSCcvm7tyUSYmX887407pv5v5ZqaTv1v9YC1Zc4QfyCBjkebd4+3PQxkeLu3d4dYsAA5ua8Ilf4fzvmVTWrY2xraTZ0KUguiP42ZVicJCl1dRjITKUYOJdTZsUQQAig0g4qAHGwCE6O31p3e4YwysVAQyJJKAlLOKdVaR4b5gZltWAxs97G4PyPiwJqm1PhwUAXmZUVonIAIHhSHMTLaUri0kK20dzyGJfqdkG37vG+GIGAqXAGOdLmYNxRqFByhzo7ROEhEwGJ8cn1zN+lqyeiFaNGCEUwCgnBWzIaSyLOwPZ18p7x9A6GyPF8hZeejaW1Ztb/bR41LrNNKpZvNF4A1rtUUmXcwaY07xK+Wnr2WN88nab/JObFJix0XHkBfr5ET30g/WfuuieKV8YEz2TZtRNfHYfQzDfem1l0RoY5Q2SnGuOFMmzU2eG6UZvuwKexiGDcmd8yf3+lM2Cq3Z2O43scmup2s30jXLZDnr1OSZUYqVHlGlKecW12mPSRelJG81a7/bOPFu4+QmSbuzvQASyEEh+iCwh1qXAbbptzGnNG9ReiYH1hZyp0y2lqyf6924GC8qWykNoFinJs+Nzo1KTGbR9ZrNyd7Cr5pn1vI2k4u24Qnr1OSpyXPW1qqzOSFr3diGVoQi0unFZPlcdHM1b8EINt5a2gLRIvxdlBvjCAys1VYJqt+jtw0DsCoAHC3MvVN74YXyM64MU52kJnWF7zmFtbTxn5d++b/d+MGvW2dbqqcGN9vwo9XYW11hYAO2OGx6OIL7uMUV4cBcyjVrA38MT0j+vD+9y5/4pHPRmIzRcUgaxo6KTnQuTznlsiw8He7wyXXELUc0Z6W5HyMZd0p7/MnVZLVnaxtR2CvUfXJrTvHV8oHd3gTdtROTbZQ/AGngo2AARgCPnJ3e+Lw/fdmpdEHnRlk5NCa/kiz/tH7cQXG4MDfj1jxynMFrPXAAIDX559GNH69/8ovGifW8gyQRyCdR8qfmg9lnC3MTFpEKNOGUp9wKARmTAUopfACIVHS+e+VUMBvpzArG0BQPwAWbKUxWF7NGV8e6f/WKdoVXDmafCmaHteVfBJvcxhosrGXGqbxdO6LA5MCnu5djnbBAX/i5yRejxXcBrQU3bHqtwNiS20cg2PZap36fQ+6XBdhfIqKzjTQHM9xYjZNUgyBAYGaGL5UCR7jVKc4X7i5/YucAUcxELvoGRVtFH3fOd3Scs9nUzqGuuitZMzNq2qtOOOU3KgcX0/Xc5Cd6V2MdEzkSRKTT37bPGTBrWfs/zH7znt0alrJmzmrCKQXkPWQ7exypoKrK4puVZ+tp89PeQmQSAHTJZZQrWfPvVt4707v2p7XnvzP24ksjq7PP6e7C99c/+se1Dz7vXU2MJhCEXJPFV0r7v1E78rXakaf8WY9kznrGq+32JwPhgdFAJJEIMDFpM+ktZ4073cJ9qrvwo/qxjzsXVrOmvTtJGR5zKq+W9n9z7OikU+6rmi+Av42Dq8sEYkmGR4vzoQiQ2UH6uHMx0ykDCHSMU+jo+Nets3v96WcKOwvkA4A2SpBz77u7bhPggXU90Pm2umXAtVtTRBtGBGMgSlSU6iTVcaq7cW6dAsNwcy3+5bGVRicDT4BAY77MZrlDctqt7A2mak4RLcgECdlo1q2sdYKVQ1KzXlPtcVkGgKbuXk/XV9KmRPFCed9r5YP7gtlv1V5oq2Rd9T7vLWiliFxCXMvbv2qeIaCqU7D9TF1yKjJghsikqcl5AK5cTBsne5dD8r9ZO7rT82Ab/c/vGdG1rntR+m9WD3VMtqp7n/euAmAgAgBIVe9mdPNm1ox1Gul0NW9PuzWbmo5NupQ23mueebd54lTvaqoiKXzDWqu4J/yyDJ8Odz5X3OuhAwACeMatHQh3jjnFK0jQv6sdCEkDX0tXf17/9IXSvlB41ud0USDQStb8cf2Tn6wfuxAtZiZ3yFWs2aQ5FKtuZac37gvni6Ox4RYOD5g5FN7hwu5UpwyQsznTuxKZ3EUndErA5lK89G7jxL5w+uXS/lm3Zg90w0ZuX6oNszbMzEox2tZKAIQoJd5FKa8103ZPSYlJqi8vdhcWe9dX46tLvcuL3SRS9prgKNX1drbaTMATgKC+jCHyYa5YAlVl8WC460Cw40q81FGxBqNZCxSaIDPqVPfqUtr45/WPXZIImJgsNbliPePWUs6f8mf2+FOHCrs7Oj4f31xM6+28bcAQC4kyNvn7rbMLycqUW93lTTwd7tjnT+esLyfLy1mLAEvSlyg/i66f6lw8WNxzpLBnpzcOG5u0PpiGsXmsAnlHi/MK+LPetbWs1dMJIhqjXXIyMMDmTO/qzaz+/fUPZt0JG+q7FC8tZmsNFbXyXmZyKfxQ+D3V06xjndnLa3KjbIGdQKrKwjPhjgPhzivxUk+nCKhZOyLQ5FyJV/7nq//fLm9ybzBdlaFt5S1JLGetT9rnL8Y3Y5265NpOgAogNyrSaaIz8wVjuOF9EQoMgRBIR4p7PeEigEfyRHch1olmRIaWiv619VkO+t+Mv/LXU2+OOSULa92uYBOB7wopEAAduZkDstzEqY5TFSVaGwYGzRwlutlOL93sdSIlrGDf7C4s9QW7tdSDXm4v/gMC8AT4EiRt7DD76CzhWxh9+8PWFtfoX/FWYeD9vWXTu3CrwPhub+Ir5acX0tVj7Ytx3iWUoQhsMWZXx+28eUlnABrAXjssAcSyN7Y3mG7mvd0+B8J7OtzxSnn/at66HC03dbelIgHgoGzm3Wa8DChq/uTBcNdefypndTleXs5bAqgkfY/cz3tXu9E1DdjTySDYZobX6OAWdEC8VwWIrZEmpILwDxd2v145eC1d/W3rXJKsAEpXFguyAICRyVq9qwsqPu6U54JZALgaL4JqgwilCH1yU5O10wYgzoQ7D4a7DxXmyjJMjQrIWANVotjlTXyldOBysvzhYHzHKTkURDo+2zp7li7PBNNjTlEZzQCSRFtFS2lDc+6QhwgdFYHJQqewP5jZH0zXnNLQgB/Z9NGtxPvq9L9NLtoOnTVrw1qiDIR7uDCXmixjvZK1zveuKIOCfIG0nDV+Uf/URXmosOcr5QO2d6q8n1N56z+1uvnV5d61lejqcu/yjV6SaUHYidSlm91mI40yrQcGeZSqONFxprNEg0AoOAAAiEAA/cPi0R+c2L+5zmZHQYJwSACJ28E6gx4mAkg4NsDEYG/bxPt5i4OCUADC8LLO2w+RMaf0VvXQzaxxOV5ayppCSo+cjDUwSxQ5udyHpdggqQRmCw4f3vwYCv/F0lMuycvR8onu5d92zvfyDgo/FH6ECGy6Ov4suraQrABwbLLUKABo655Pbqx6ABQKT4ww9MhGkxyhg0EExnvSYfQKu6osvlU9dC1dPdVZ6GY3QYYkSwhkm67mwrfXaKzlbQAAEuCUCR2XpEQR6wSyTljY+b3J1/7N+FeeLuwckwV7SZCN2gyod/h6tn66u9CN+uMLxIC8WDIANFS3q2OL0BOIig0ieOj7wo1UDCYB8p4rzv/Z+Ct/Nv7qfDBdluHAx6bRfZRor/EQd9rHO9HhDlyEGwXq3nRGRNvJw5bHHCnsTYw61Vu4mq6mec8Aeyg0mdikZ3vX3m2cqMnwcGHP8K7iu5oECICYK7PaTOvttJfotWaaKWPBTUlqLi92+4K91Lt8s5ekWgpsR2rtZhe6OTgErgDDgACSQBIIJEnS9waJdQBmbUCbx2IQGeDEZG0dd1UPgAEFqC6ouKNjzRuujLBdx7K8C6wz7vfrb+swMdk90yHDtzRVL1PdfvCCVVv4iclG06QGDDA6KJ4Od75eOfhJ+3wrrcc6WmcFzEACAADJEZ7lg0wnoFNXFg6EOw6Fu6tOwTpRCPhUMDPtVlYK7R1eLTLZifb5WEU5Sss2uVEN02oY25Tf9p3HiA0ggopA+ONO2bvtZNdgOxZHWd4FcjOhgA0AbYcOBDS8fPepYPbt2tHFtHHWG6vruGvyetYCzgEFkStFqMFEugfMQBJQGlaRyiR5Fae8qzD3fOXZ702+9s3a0WFWfwgssfddHwhn364+t5jWz7pjDR13TF7PmsAayCEUqc7Sfl7XdohCQKE4S1UXEKf9qSPF+W+NvfCntaOvbAzjMUA6so8ZSTAKTNpSUTzSaOUuz125yNwvne1NQgyQGuWgCIR7uDj37bEXGfh0d2Epa3ZUF0wGAJ/3rv0/Sz8HYIFibzAl757DMIZBIEjqRPnHn9eb3ezi9e7x880bq1EaK0BkxG6Sx6m2/6JEGQOIoLUBQgglCAIawNSpf4mfMZwrHi3jYXhcfrWtOlKsgXNbLQEmB5PnRm1iUwOcGwUmByPBKGANCLbFwj3nxgyKTWbyjHMwalCDqDKjdf/mruHGMwATiLIMXyjOvzP2Yk9HH7Q+g7wDKAF8YAOIeb81GEPeBp15buVPys98rXrYXrWJSCG5rlsjGNvrT087ldxoYPNB6zPIWwAIIgCL37JxS3uPHFD/ugw2rluZdqvD4PmgEJ2ZWbHOWYHJAQhQ2flshw44UHoIUBT+m5VD8/709WTl/ebZnzZO/GvegrwL6BhJGRoADdpORgMbYAUM0g/fqD73H2a/cbg4v9ubcEZC3MO0gj3vCsJ/s/rsfLDl+OGIl6rBaAAAckD1QKdhYff3pl7/i4mvHi7smRoEw4d4cgbesI8AfW5hpQaJ9Lt4xdvkIr4fOtu0sUv9OqIxWfzLya8eLsz9rH7sR/Vjv2mdBRUDOaxbZxur/8Up7gtm/LtfowsAxjBIAoZGJ/vlsZWTF5sXr3dPXGxFKxFEOSCCQ0Bo9TBIAmk5CZDQKblIaDNh/atAuS/A/fTYA1xltG1fZ2j2uCRn3Nqz4a5xWUJEASLSXVDJocFFrcOnKPxDhbm4Ugfph6KoQTPzlFuZcWvuVh1eYaTFgktypzd+tDjfUL0ld4xQEqJhXXNKMyPyM+KRMgLOeLVv1I4A4oRXu5msRjpzyGGAzOQ9nTJwWYYi3BmgeKa070/HXjhcnLPNj6xNazsueeAcLOyOdCJIjLuV1axh0ZyrWaunE0K0PTTt3VGIGArPQ3fGH3uj8qztMj8a2wuEu9ubPFqcDxAAHV/4DIYZ7k6HTauzqqkqC1VZOFyYm3CrgfBrTnE5rccmV2A6KibAgvQdlMwMwAXpu+jMerVvj730vak33QF6jJAEbLZjB+MXq7K4cfz1yOQGINJpzoqZPXJC4VlCZToJUTxbPvBXk69/q3Z02Lt/0GAIGMDF0X2sS5KaNZv0QGF+tzcZCBfucL3iMGV4Jy6aHaGeAAqFd190JiAGzkzukjPr1mbdWkCOR+6YU1pM6xlrZTLHZHv9aY8cA3eNittIOAgEEs1u/q+n1qXAXqziSIEceMiEgAg0uGOI+7WvbCAHgwb5dvDKgyap7WW9o/f13j1Oa38uieDl8v4xp6hYO+QgYGoSY/TuYGbKrY5+a8qt/tup179S2kckPPIZODe5RDEfzAx7U47mOYdxBwYuCO+l0lNTbvVgYddK1iAUDkm71KLwx0YaX9NIk6qA3CPFPTv9ie+Ov7SWty7HK5FJbQDsYryYs54PZp4OZ3a5E+NuZac3PnoSjWYiJNKR4t4Zb+ydsRc0awBczdq/aJz8LLomkHb5E3v8qYLwc6OL0t8XTJdF6JFblYWJgcpC7PfEG5Olr5afBuDF5Dki4ZHLAHenw5Y2+ag7/mxhbtKpfHfilbbqXUvXzkc3L8fLDoqnwtmqLOach+Q/Fc6UKPDInXDLw77ogwNx84bfefzu1WTtcrJyLVlt5F3DbK+kL8pAGR0Kd96fmvXGd3kTw2gZ4S1+um0fm5IkA2utZv3xr5afHpMli7RD2FDRTYCS6J5cVJZ96kkSY7J4v3RGQDniOh0qzk271e9OvLKaNS8nK5r1Hm981puY9mplChBe+7+2FYDSDMqAAZBIrpACh9Bzm9/mgTaGQYnwI/SYCdF1KVmLoZu/8LVd/+v/+MqfHJkAgCTTrkNbJtuGx2pi8pWsGZvUIWmb1FtwYkF4Y07JHcnkZ6zqeaenU9u40+K9cqMC8qbcqi2c2PK0NiOXPKzmrbaKENFFBxASncU6DYS3wxuzWKhhxnhQB3JrvLW809GRi7KpehejxZzVnmD6UGH3EERl8dV4634sHpZk023Jql81Tn8WXxdAO/3xvf50Qfg5q5IIhsJ8l1UsZ82uTgZ0wJzz7dDhNm/TaNaI6IwQOTLpmd61hXjZQflUOFuVhey2WdkvChR3z8BtOX5XJxfixetWsIGn3ereYLoo/MyosixY+JrlASuQo5Gq2/YxFkiAoI0pCn96oAbMVnd6DAmyHS4aPg9AZ9tfAfqQ+yHcqAGIM051RGS3KdiG+1fBEgAREmzykB9SG99TsD2X4tUYutlzb+363/+nV1+7l2CPEkKxsddN207gbG9o2KqNhoG+59CvdmK2OAd514joJupbulu0pu2shLZD4DYSxRoMQb91rmEOhHf3xqN3qrMHgJ5OujqxdkEgPDloir7NPKrp34B1H3S4nfK8VaYnMZntth8K30Fh8d63bwTeCy5yp/FTk9u7BwHA7ZviW6ydBy2c7rKP/etNmEfl/56H2va56MHovB00kdzmFiEhCbJYUfOgHvKDmd/9KRgQngi8YOdkEHgC7oJ0u80s3xCDuauHuOlqcoEotlEngyM7JAYlCsOU9Z1AjgNokdHANsrtkLCvc1G6sjiM69junFsWbNjlDJsu2roIa5wXhF/YGEQQiAycm36Tc7GxQ+CotNBI7mr7dNgqndunzGCNIFFYn38EtbbFrGh7iaWtxpceObcjaodrt3HjLXNXd9zHQQ3pNnEN2+Gih6GzbZwy5Bwa2Cy5UQxgL+i8H+TZQB3/zlA6hAjIhMiawZjymH9oT+lrL0xNVAZdcuiLUiWPg2jwfSNnkBCYke6koAjJGVw5gnd9OwEDDu5rvvOtvQ4JHgFIbCktjxgddK813nNWDzn+prfck5J4Z5jnoyPLQ9F506qHrvstb/y+8ka/Y1id0cbeoGM6me7l7oHaay9Nf/3FqVrJNYaRcJs13MMjCXADYG9LU3ybn7xTsucBRhju8a30G/cvux7WA+C23o4jr73V77b/dURrRG6n297D0OHuaxyZWB/qPRQbfBRyMow7PPDaN+wj3jK+t7/23w2/bbBZRhd7H6b470UDGgZtABEEQKRgLXYPjr/+3MTz+6uBL/LcOA4RbYsbCOzNHAPq4R3N+O1/8uHfdRedwIhicAUoPiij04Yu14hwH3UeD0+HeyUseMtw9yMZv18X8qBrH6XAcPmPiQceCZ23tFPkF1CimQGYpUNhyRWISOCHld0vTb362o4X99cKgdygobY97JY/P8wnH/MI+AhY/M4T+x2s4rGu7n7Hx4fYR3ycPPCY6PzFE2xENgYM+6HYMxMKwjQzh+ZKf/PO3ucO1nZOBvYoduQ2tfWT58nzx/h8IU1xBjDgCBoru7aeZO9c6Z23dpY8AQBRqn3nj6ZD2pPnyfNAz/8PYYafplcxcRUAAAAASUVORK5CYII=" alt="Logo de Interbank" width="164" height="30"><small>Contigo</small></a>
+    <button id="btn-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <nav id="menu" aria-label="Menú principal">
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#sobre-el-caso">Sobre el caso</a></li>
+        <li><a href="#protege-tus-datos">Protege tus datos</a></li>
+        <li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li>
+        <li><a class="destacado" href="#conoce-mas-sobre-el-caso">Conoce más sobre el caso</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<!-- INICIO -->
+<section id="inicio" aria-label="Inicio">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="lema">Tu confianza merece respuestas claras.</p>
+        <p class="lead">Interbank Contigo reúne información verificada sobre el incidente de octubre de 2024, las medidas de prevención y recomendaciones para proteger tus datos personales.</p>
+        <div class="botones">
+          <a class="btn primario" href="#conoce-mas-sobre-el-caso">Conoce más sobre el caso</a>
+          <a class="btn sec" href="#protege-tus-datos">Protege tus datos</a>
+        </div>
+      </div>
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 260'%3E%3Cpath d='M120 14l92 34v68c0 62-40 100-92 122-52-22-92-60-92-122V48z' fill='%23e8f5ed' stroke='%230a7d3f' stroke-width='6'/%3E%3Cpath d='M120 40l66 24v52c0 46-28 76-66 94-38-18-66-48-66-94V64z' fill='%230a7d3f'/%3E%3Cpath d='M100 112v-14a20 20 0 0 1 40 0v14' fill='none' stroke='white' stroke-width='9'/%3E%3Crect x='88' y='112' width='64' height='50' rx='8' fill='white'/%3E%3Ccircle cx='120' cy='134' r='7' fill='%230a7d3f'/%3E%3C/svg%3E"
+           alt="Escudo verde con un candado en el centro, símbolo de protección de datos personales" width="220" height="238">
+    </div>
+
+    <div class="sabemos">
+      <div>
+        <h2>Lo que sabemos</h2>
+        <ul>
+          <li>El 30 de octubre de 2024 el banco reconoció que datos de un grupo de clientes fueron expuestos por un tercero.</li>
+          <li>Según la SBS, se vio una filtración de nombre con documento de identidad, sin llegar al nivel de vulnerar claves.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Lo que aún no se sabe</h2>
+        <ul>
+          <li>Cuántas personas fueron afectadas. No hay una cifra oficial.</li>
+          <li>Qué datos se expusieron exactamente y qué resultó de la investigación interna.</li>
+        </ul>
+      </div>
+    </div>
+
+    <nav class="accesos" aria-label="Accesos a las secciones">
+      <a href="#sobre-el-caso">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span><strong>Sobre el caso</strong><span>Cronología de lo ocurrido</span></span>
+      </a>
+      <a href="#protege-tus-datos">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6l8-3z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg>
+        <span><strong>Protege tus datos</strong><span>Consejos de seguridad digital</span></span>
+      </a>
+      <a href="#preguntas-frecuentes">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.700.400-1 .900-1 1.700"/><path d="M12 17h.01"/></svg>
+        <span><strong>Preguntas frecuentes</strong><span>Respuestas breves</span></span>
+      </a>
+      <a href="#conoce-mas-sobre-el-caso">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 11h8M8 15h8"/></svg>
+        <span><strong>Conoce más sobre el caso</strong><span>Artículo completo</span></span>
+      </a>
+    </nav>
+  </div>
+</section>
+
+<!-- SOBRE EL CASO -->
+<section id="sobre-el-caso" class="bloque" aria-labelledby="t-caso">
+  <div class="wrap">
+    <h2 id="t-caso">Sobre el caso: qué ocurrió en octubre de 2024</h2>
+    <p class="intro-seccion">Una cronología sencilla. Cada hecho indica si está confirmado, si es un comunicado oficial o si no tiene confirmación pública. Las afirmaciones del atacante nunca se presentan como hechos.</p>
+
+    <div class="filtros" role="group" aria-label="Filtrar la cronología">
+      <button type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+      <button type="button" data-filtro="confirmado" aria-pressed="false">Hechos confirmados</button>
+      <button type="button" data-filtro="comunicado" aria-pressed="false">Comunicados oficiales</button>
+      <button type="button" data-filtro="sin-confirmar" aria-pressed="false">Sin confirmación pública</button>
+    </div>
+
+    <ol class="linea" id="linea">
+      <li data-tipo="confirmado">
+        <p class="fecha">30 de octubre de 2024, desde las 9:30</p>
+        <span class="etiqueta">Hecho confirmado</span>
+        <p>Clientes no pueden usar la banca por internet, la app ni Plin.</p>
+        <p class="nota">Según la denuncia de IDOM ante Indecopi, recogida por Infobae.</p>
+      </li>
+      <li data-tipo="confirmado">
+        <p class="fecha">30 de octubre</p>
+        <span class="etiqueta">Hecho confirmado</span>
+        <p>Un usuario con el alias «kzoldyck» publica un aviso en un foro de datos robados y dice tener información de clientes del banco.</p>
+        <p class="nota">Que el aviso existe es un hecho. Lo que afirma el aviso no está confirmado.</p>
+      </li>
+      <li data-tipo="comunicado">
+        <p class="fecha">30 de octubre, hacia las 13:10</p>
+        <span class="etiqueta">Comunicado oficial</span>
+        <p>Primer aviso en redes sociales sobre la suspensión de canales.</p>
+      </li>
+      <li data-tipo="comunicado">
+        <p class="fecha">30 de octubre, 15:33</p>
+        <span class="etiqueta">Comunicado oficial</span>
+        <p>Primer comunicado sobre los datos: algunos datos de un grupo de clientes habían sido expuestos por un tercero sin autorización del banco. Interbank también escribió a toda su base de clientes.</p>
+      </li>
+      <li data-tipo="confirmado">
+        <p class="fecha">30 y 31 de octubre</p>
+        <span class="etiqueta">Hecho confirmado</span>
+        <p>Indecopi abre una investigación preliminar, la SBS anuncia que vigila el caso, la autoridad de protección de datos personales inicia una fiscalización y la Fiscalía de Ciberdelincuencia abre diligencias.</p>
+      </li>
+      <li data-tipo="comunicado">
+        <p class="fecha">31 de octubre</p>
+        <span class="etiqueta">Comunicado oficial</span>
+        <p>El banco suspende sus canales de 12:00 a 14:00 por una actualización de sistemas. El gerente general publica un video de disculpas y afirma que la información expuesta no pone en riesgo las cuentas.</p>
+      </li>
+      <li data-tipo="comunicado">
+        <p class="fecha">5 de noviembre</p>
+        <span class="etiqueta">Comunicado oficial</span>
+        <p>El banco explica el caso ante la Comisión de Defensa del Consumidor del Congreso. Su vocera dice que no puede dar el número de afectados porque no lo sabe.</p>
+      </li>
+      <li data-tipo="confirmado">
+        <p class="fecha">8 de noviembre</p>
+        <span class="etiqueta">Hecho confirmado</span>
+        <p>La SBS señala que lo visto es una filtración de nombre con documento de identidad. Esa noche, la app y Plin vuelven a caerse.</p>
+      </li>
+      <li data-tipo="confirmado">
+        <p class="fecha">30 de noviembre de 2024</p>
+        <span class="etiqueta">Hecho confirmado</span>
+        <p>Se publica el nuevo reglamento de protección de datos personales, que exige avisar un incidente en 48 horas. Rige desde el 30 de marzo de 2025.</p>
+      </li>
+      <li data-tipo="confirmado">
+        <p class="fecha">23 de diciembre de 2024</p>
+        <span class="etiqueta">Hecho confirmado</span>
+        <p>Según la SBS, el atacante entró a través de un proveedor del banco y no se comprometió la infraestructura del banco. Ningún cliente había reportado robo de dinero ni operaciones no reconocidas.</p>
+      </li>
+      <li data-tipo="sin-confirmar">
+        <p class="fecha">Sin fecha confirmada</p>
+        <span class="etiqueta">Sin confirmación pública</span>
+        <p>Afirmaciones del atacante: más de tres millones de clientes afectados, 3,7 TB de datos, números de tarjeta con CVV y claves de acceso, y una negociación previa. Ninguna autoridad las ha confirmado y el monto exigido tampoco.</p>
+      </li>
+      <li data-tipo="sin-confirmar">
+        <p class="fecha">A noviembre de 2026</p>
+        <span class="etiqueta">Sin confirmación pública</span>
+        <p>No se conoce un cierre público de los procesos abiertos, ni un informe con los resultados de la investigación interna, ni una sanción pública por la filtración.</p>
+      </li>
+    </ol>
+    <p><a class="volver" href="#conoce-mas-sobre-el-caso">Lee el artículo completo sobre el caso</a></p>
+  </div>
+</section>
+
+<!-- PROTEGE TUS DATOS -->
+<section id="protege-tus-datos" class="bloque" style="background:var(--blanco);border-top:1px solid var(--linea)" aria-labelledby="t-proteger">
+  <div class="wrap">
+    <h2 id="t-proteger">Protege tus datos</h2>
+    <p class="intro-seccion">Seis hábitos concretos. Toca una tarjeta para ver el detalle.</p>
+
+    <div class="tarjetas">
+      <div class="tarjeta">
+        <button type="button" aria-expanded="false" aria-controls="d1">
+          <span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+          <span><span class="t">No compartas claves ni códigos</span><span class="r">Contraseñas, códigos de verificación y datos de tarjeta son solo tuyos.</span></span>
+          <span class="mas" aria-hidden="true">+</span>
+        </button>
+        <div class="detalle" id="d1">
+          <p>El banco pidió a sus clientes no compartir claves ni números de tarjeta por correo o SMS.</p>
+          <ul><li>No dictes códigos que te lleguen por mensaje.</li><li>No repitas la misma clave en otros servicios.</li></ul>
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <button type="button" aria-expanded="false" aria-controls="d2">
+          <span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+          <span><span class="t">Identifica correos y mensajes sospechosos</span><span class="r">Las estafas suelen tener las mismas señales.</span></span>
+          <span class="mas" aria-hidden="true">+</span>
+        </button>
+        <div class="detalle" id="d2">
+          <ul><li>Piden actuar con urgencia o amenazan con bloquear tu cuenta.</li><li>Incluyen enlaces o archivos que no esperabas.</li><li>Solicitan claves, códigos o datos de tarjeta.</li><li>El remitente o la dirección se ven extraños.</li></ul>
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <button type="button" aria-expanded="false" aria-controls="d3">
+          <span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg></span>
+          <span><span class="t">Reconoce el phishing y el smishing</span><span class="r">Mensajes falsos que imitan al banco.</span></span>
+          <span class="mas" aria-hidden="true">+</span>
+        </button>
+        <div class="detalle" id="d3">
+          <p>El phishing son mensajes o páginas falsas que imitan a una empresa para robar claves o datos. Cuando llegan por SMS se llaman smishing.</p>
+          <ul><li>No abras enlaces desconocidos.</li><li>No instales aplicaciones fuera de las tiendas oficiales.</li></ul>
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <button type="button" aria-expanded="false" aria-controls="d4">
+          <span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6l8-3z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg></span>
+          <span><span class="t">Verifica que sea un canal oficial</span><span class="r">Entra tú mismo, no por el enlace que te enviaron.</span></span>
+          <span class="mas" aria-hidden="true">+</span>
+        </button>
+        <div class="detalle" id="d4">
+          <ul><li>Abre la app oficial desde la tienda oficial de tu teléfono.</li><li>Escribe tú mismo la dirección del sitio del banco en el navegador.</li><li>Si el mensaje te lleva a otro lugar, no continúes.</li></ul>
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <button type="button" aria-expanded="false" aria-controls="d5">
+          <span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.500 5.500l13 13"/></svg></span>
+          <span><span class="t">Qué hacer ante una solicitud sospechosa</span><span class="r">Detente antes de responder.</span></span>
+          <span class="mas" aria-hidden="true">+</span>
+        </button>
+        <div class="detalle" id="d5">
+          <ul><li>No respondas ni abras los enlaces.</li><li>Comprueba la información por un canal oficial del banco.</li><li>Si compartiste datos, cambia tus claves de inmediato.</li><li>Si hubo un cobro que no reconoces, presenta un reclamo y denuncia ante las autoridades.</li></ul>
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <button type="button" aria-expanded="false" aria-controls="d6">
+          <span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+          <span><span class="t">Revisa tus movimientos</span><span class="r">Detectar a tiempo una operación extraña ayuda a limitar el daño.</span></span>
+          <span class="mas" aria-hidden="true">+</span>
+        </button>
+        <div class="detalle" id="d6">
+          <ul><li>Mira tus cuentas y tarjetas con frecuencia en la app oficial.</li><li>Mantén activas las alertas de operaciones.</li><li>Si dudas de una tarjeta, bloquéala.</li></ul>
+        </div>
+      </div>
+    </div>
+    <p style="margin-top:24px">¿Quieres entender por qué esto importa? Lee <a href="#conoce-mas-sobre-el-caso">el artículo sobre el caso</a> o revisa las <a href="#preguntas-frecuentes">preguntas frecuentes</a>.</p>
+  </div>
+</section>
+
+<!-- PREGUNTAS FRECUENTES -->
+<section id="preguntas-frecuentes" class="bloque" aria-labelledby="t-faq">
+  <div class="wrap">
+    <h2 id="t-faq">Preguntas frecuentes</h2>
+    <p class="intro-seccion">Respuestas breves basadas en información verificable. Cuando no hay una respuesta pública, lo decimos.</p>
+    <div class="faq" id="faq">
+      <details>
+        <summary>¿Qué ocurrió con Interbank en octubre de 2024?</summary>
+        <div class="resp"><p>El 30 de octubre de 2024 muchos clientes no pudieron usar la app, la banca por internet ni Plin. Ese mismo día, un atacante anunció en un foro de datos robados que tenía información de clientes. Por la tarde, el banco reconoció que algunos datos de un grupo de clientes habían sido expuestos por un tercero. Intervinieron la SBS, la autoridad de protección de datos, Indecopi y la Fiscalía.</p></div>
+      </details>
+      <details>
+        <summary>¿Qué información se reconoció públicamente como expuesta?</summary>
+        <div class="resp"><p>El banco habló de «algunos datos de un grupo de clientes» y ante el Congreso dijo que aún no había categorizado la información. La SBS señaló que se vio una filtración de nombre con documento de identidad. Investigadores citados por un medio especializado confirmaron también teléfonos, información de dispositivos, direcciones IP, ubicación y datos de transacciones. Los números de tarjeta, los códigos CVV y los accesos solo los afirmó el atacante y no están confirmados.</p></div>
+      </details>
+      <details>
+        <summary>¿Se conoce el número exacto de clientes afectados?</summary>
+        <div class="resp"><p>No. No existe una cifra oficial. Ante el Congreso, la vocera del banco dijo que no podía darla porque no la sabía. El único número público, «más de tres millones», proviene del atacante y no está confirmado. Antes de la crisis, el banco tenía 5,5 millones de clientes de banca.</p></div>
+      </details>
+      <details>
+        <summary>¿Qué información comunicó Interbank?</summary>
+        <div class="resp"><p>Publicó un comunicado el 30 de octubre a las 15:33, escribió a toda su base de clientes y difundió un video de disculpas del gerente general. Declaró que fue víctima de un intento de extorsión y que no pagó suma alguna. Afirmó que reforzó la seguridad y contrató a una firma internacional para investigar. Hasta ahora no se ha publicado el informe de esa investigación.</p></div>
+      </details>
+      <details>
+        <summary>¿Cómo puedo proteger mis datos personales?</summary>
+        <div class="resp"><p>No compartas claves ni códigos, usa solo canales oficiales, revisa tus movimientos y mantén activas tus alertas. Encuentras los pasos en la sección <a href="#protege-tus-datos">Protege tus datos</a>.</p></div>
+      </details>
+      <details>
+        <summary>¿Cómo puedo reconocer un mensaje fraudulento?</summary>
+        <div class="resp"><p>Desconfía de mensajes que piden claves, códigos o datos de tarjeta, que generan urgencia o que traen enlaces inesperados. Si dudas, no respondas y entra tú mismo a la app oficial. Más señales en <a href="#protege-tus-datos">Protege tus datos</a> y en el <a href="#conoce-mas-sobre-el-caso">artículo completo</a>.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ARTÍCULO SEO -->
+<section id="conoce-mas-sobre-el-caso" class="bloque" aria-label="Artículo: conoce más sobre el caso">
+  <div class="wrap">
+    <article>
+      <h1>Interbank filtración de datos: qué pasó, qué se sabe y cómo proteger tu cuenta</h1>
+
+      <p>Interbank filtración de datos: es lo que miles de personas escriben en el buscador desde el 30 de octubre de 2024. Quieren saber qué información se expuso, si su dinero está seguro y qué deben hacer ahora. Este artículo reúne lo confirmado por el banco, las autoridades y fuentes especializadas, señala sin rodeos lo que todavía no se sabe y ofrece recomendaciones prácticas para cuidar tus datos personales.</p>
+
+      <h2>Interbank filtración de datos: qué ocurrió en octubre de 2024</h2>
+      <p>El miércoles 30 de octubre de 2024, muchos clientes no pudieron entrar a la app, a la banca por internet ni usar Plin. Ese mismo día, un atacante anunció en un foro de datos robados que tenía información de clientes del banco. Por la tarde, Interbank reconoció que algunos datos de un grupo de clientes habían sido expuestos por un tercero sin su autorización. El banco declaró que fue víctima de un intento de extorsión y que no pagó suma alguna.</p>
+      <h3>¿La caída de la app y la filtración están relacionadas?</h3>
+      <p>Ante el Congreso, el banco sostuvo que fueron dos eventos independientes: una falla física en su infraestructura y un ataque externo. Que ocurrieran el mismo día generó confusión, y por eso este portal separa ambos hechos.</p>
+
+      <h2>Qué datos se filtraron de Interbank: lo confirmado y lo que no</h2>
+      <p>No existe una cifra oficial de personas afectadas. El número de «más de tres millones» proviene del atacante y ninguna autoridad lo ha confirmado.</p>
+      <h3>Lo que se ha señalado públicamente</h3>
+      <ul>
+        <li>La SBS indicó que se vio una filtración de nombre con documento de identidad y que no llegó al nivel de vulnerar claves.</li>
+        <li>Investigadores citados por medios especializados confirmaron nombres, teléfonos, números de documento, información de dispositivos, direcciones IP, ubicación y datos de transacciones.</li>
+      </ul>
+      <h3>Lo que solo afirmó el atacante</h3>
+      <p>Los números de tarjeta, los códigos CVV y las claves de acceso a sistemas internos figuran solo en afirmaciones del atacante. No están confirmados y no deben tomarse como hechos. Según la SBS, al 23 de diciembre de 2024 ningún cliente había reportado robo de dinero ni operaciones no reconocidas.</p>
+
+      <h2>Cómo saber si mis datos fueron filtrados</h2>
+      <p>Como el banco no pudo identificar de inmediato a las personas afectadas, escribió a toda su base de clientes. Lo más prudente es asumir que tu nombre y tu documento pudieron estar entre los datos expuestos:</p>
+      <ol>
+        <li>Revisa los últimos movimientos de tus cuentas y tarjetas en la app oficial.</li>
+        <li>Mantén activas tus alertas de operaciones.</li>
+        <li>Si no reconoces una operación, bloquea tu tarjeta y presenta un reclamo.</li>
+      </ol>
+
+      <h2>¿Interbank es seguro? Lo que se ha hecho y lo que sigue pendiente</h2>
+      <p>Responder con un simple sí o no sería prometer más de lo que se sabe. Lo verificable es lo siguiente: el banco informó que reforzó el monitoreo de operaciones y contrató a una firma internacional para investigar. En junio de 2026 incorporó alertas antifraude en la pantalla principal de la app y un piloto para bloquear temporalmente la tarjeta de crédito. Desde marzo de 2025 rige además la obligación de avisar un incidente de seguridad en 48 horas.</p>
+      <h3>Lo que sigue sin respuesta pública</h3>
+      <p>A noviembre de 2026 no se conoce un cierre público de los procesos abiertos ni se ha publicado el informe de la investigación interna anunciado ante el Congreso.</p>
+
+      <h2>Me llegó un mensaje de Interbank, ¿es real?</h2>
+      <p>Después de una filtración aumentan los mensajes falsos que imitan al banco, por correo (phishing) o por SMS (smishing). El banco pidió no compartir claves ni números de tarjeta por correo o SMS, no abrir enlaces desconocidos y no instalar aplicaciones fuera de las tiendas oficiales.</p>
+      <h3>Señales de un mensaje sospechoso</h3>
+      <p>Pide claves o códigos, genera urgencia, trae enlaces inesperados o viene de un remitente extraño.</p>
+      <h3>Qué hacer si dudas</h3>
+      <p>No respondas ni abras enlaces. Entra tú mismo a la app oficial. Si perdiste dinero, presenta un reclamo y denuncia ante las autoridades; la Fiscalía de Ciberdelincuencia investiga este caso.</p>
+
+      <h2>Por qué proteger tus datos personales importa</h2>
+      <p>Con tu nombre y tu documento, un estafador puede armar mensajes creíbles y hacerse pasar por el banco. Por eso la prevención empieza por ti: desconfiar, verificar y usar solo canales oficiales.</p>
+
+      <h2>Conclusión: prevención y transparencia</h2>
+      <p>La interbank filtración de datos dejó preguntas abiertas: cuántas personas fueron afectadas, qué datos se expusieron con exactitud y qué resultó de la investigación interna. Mientras se responden, la mejor defensa es informarte con fuentes verificables y proteger tus datos todos los días.</p>
+      <p><a class="volver" href="#protege-tus-datos">Ver los consejos para proteger tus datos</a> · <a class="volver" href="#preguntas-frecuentes">Ir a las preguntas frecuentes</a></p>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <ul>
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#sobre-el-caso">Sobre el caso</a></li>
+      <li><a href="#protege-tus-datos">Protege tus datos</a></li>
+      <li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li>
+      <li><a href="#conoce-mas-sobre-el-caso">Conoce más sobre el caso</a></li>
+    </ul>
+    <p>Prototipo académico elaborado por la Agencia Confianza Digital para el examen final de Introducción a las Ciencias de la Comunicación (ESAN, 2026-2). No es un sitio oficial de Interbank. La información proviene del caso de estudio del curso.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var menu=document.getElementById('menu'), btn=document.getElementById('btn-menu');
+  btn.addEventListener('click',function(){
+    var abierto=menu.classList.toggle('abierto');
+    btn.setAttribute('aria-expanded',abierto?'true':'false');
+  });
+  var enlaces=menu.querySelectorAll('a');
+  enlaces.forEach(function(a){a.addEventListener('click',function(){
+    menu.classList.remove('abierto'); btn.setAttribute('aria-expanded','false');
+  });});
+
+  // Filtros de la cronología
+  var botones=document.querySelectorAll('.filtros button');
+  var items=document.querySelectorAll('#linea li');
+  botones.forEach(function(b){b.addEventListener('click',function(){
+    var f=b.getAttribute('data-filtro');
+    botones.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    items.forEach(function(li){li.hidden=!(f==='todos'||li.getAttribute('data-tipo')===f);});
+  });});
+
+  // Tarjetas desplegables
+  document.querySelectorAll('.tarjeta > button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=b.parentNode, abierta=t.classList.toggle('abierta');
+      b.setAttribute('aria-expanded',abierta?'true':'false');
+    });
+  });
+
+  // FAQ: una abierta a la vez
+  var det=document.querySelectorAll('#faq details');
+  det.forEach(function(d){d.addEventListener('toggle',function(){
+    if(d.open){det.forEach(function(o){if(o!==d)o.open=false;});}
+  });});
+
+  // Resalta la sección visible en el menú
+  if('IntersectionObserver' in window){
+    var ids=['inicio','sobre-el-caso','protege-tus-datos','preguntas-frecuentes','conoce-mas-sobre-el-caso'];
+    var obs=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          enlaces.forEach(function(a){a.classList.toggle('activo',a.getAttribute('href')==='#'+e.target.id);});
+        }
+      });
+    },{rootMargin:'-40% 0px -55% 0px'});
+    ids.forEach(function(id){var el=document.getElementById(id); if(el)obs.observe(el);});
+  }
+})();
+</script>
+</body>
+</html>
